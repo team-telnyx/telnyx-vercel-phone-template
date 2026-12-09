@@ -21,6 +21,8 @@ export default function Home() {
   // Calls: only when the number has calling. Otherwise the page is the SMS-only one.
   const mode = callsGoTo();
   const voice = mode !== null;
+  // Every new number calls and texts; only a number without calling keeps the SMS-only brand.
+  const smsOnly = Boolean(number) && !voice;
   const calls: CallsConfig | undefined = mode
     ? {
         mode,
@@ -32,23 +34,24 @@ export default function Home() {
 
   let body: React.ReactNode;
   if (!hasTelnyxCredential()) {
-    body = <SetupCard step="Step 1 of 3" text="Add Telnyx to this project." action={{ label: "Add Telnyx", href: MARKETPLACE_URL }} />;
+    body = <SetupCard step="Step 1 of 5" text="Add Telnyx to this project." action={{ label: "Add Telnyx", href: MARKETPLACE_URL }} />;
   } else if (!number) {
     body = (
       <SetupCard
-        step="Step 2 of 3"
+        step="Step 2 of 5"
         text="Verify your identity to get your number. Most checks take a few minutes."
         action={{ label: "Open Telnyx", href: dashboardLink("verify") }}
-        note="Redeploy once your number arrives."
+        note="When your number arrives, redeploy: in Vercel, open the project's Deployments tab and redeploy the latest deployment."
       />
     );
   } else if (!connected) {
     body = (
       <SetupCard
-        step="Step 3 of 3"
+        step="Step 3 of 5"
         number={formatUs(number)}
         text="Connect your number to this project so texts reach it. Then redeploy."
         action={{ label: "Open Telnyx", href: dashboardLink("dashboard") }}
+        note="Redeploy from the project's Deployments tab in Vercel. Steps 4 and 5, an AI assistant for calls and registering to text US phones, are in the Telnyx dashboard."
       />
     );
   } else if (preview) {
@@ -78,7 +81,7 @@ export default function Home() {
     <div className="page">
       <header className="brand">
         <span className="brand-mark" aria-hidden="true" />
-        <span>{voice ? "Telnyx calls and SMS on Vercel" : "Telnyx SMS on Vercel"}</span>
+        <span>{smsOnly ? "Telnyx SMS on Vercel" : "Telnyx calls and texts on Vercel"}</span>
       </header>
       <main id="main">{body}</main>
       <footer className="footer">

@@ -259,6 +259,17 @@ main {
   white-space: nowrap;
 }
 
+/* "Call +1 (415) 555-1000": a size down so it clears the QR code on a desktop;
+   on a phone "Call" may drop to its own line, the number never breaks. */
+.hero-call {
+  white-space: normal;
+  font-size: clamp(26px, 6.4vw, 38px);
+}
+
+.hero-digits {
+  white-space: nowrap;
+}
+
 .hero-line {
   font-size: 17px;
   color: var(--muted);
@@ -755,6 +766,9 @@ main {
 .send-row {
   display: flex;
   gap: 10px;
+  /* A grid item is as wide as its content by default: the input's own width
+     (about 20 characters) would push the page past a phone screen. */
+  min-width: 0;
 }
 
 input {

@@ -61,8 +61,13 @@ describe("calls modes: the page", () => {
     expect(render({})).toBe(fixture("page-sms-before.html"));
   });
 
-  it("voice-app page is unchanged apart from saying your code answers", () => {
+  it("voice-app page is unchanged apart from saying your code answers, the launch brand and the call heading", () => {
     const before = fixture("page-voice-app-before.html")
+      .replace("<span>Telnyx calls and SMS on Vercel</span>", "<span>Telnyx calls and texts on Vercel</span>")
+      .replace(
+        '<h1 id="hero-number" class="hero-number">Call +1 (312) 555-0100</h1>',
+        '<h1 id="hero-number" class="hero-number hero-call">Call <span class="hero-digits">+1 (312) 555-0100</span></h1>',
+      )
       .replace(
         "From your phone. Telnyx AI answers, and the call shows up here as it happens.",
         "From your phone. Your app&#x27;s code answers, with Telnyx AI doing the talking, and the call shows up here as it happens.",
@@ -122,15 +127,20 @@ describe("calls modes: the page", () => {
 });
 
 describe("calls modes: the browser tab title", () => {
-  it("says calls only when the number has calling; SMS-only keeps its title", () => {
+  it("a number without calling keeps the SMS-only title; everything else says calls and texts", () => {
+    vi.stubEnv("TELNYX_PHONE_NUMBER", "+13125550100");
     vi.stubEnv("TELNYX_CONNECTION_ID", "");
     vi.stubEnv("TELNYX_CALLS_GO_TO", "");
     expect(generateMetadata().title).toBe("Telnyx SMS on Vercel");
     vi.stubEnv("TELNYX_CONNECTION_ID", "cc1");
-    expect(generateMetadata().title).toBe("Telnyx calls and SMS on Vercel");
+    expect(generateMetadata().title).toBe("Telnyx calls and texts on Vercel");
     vi.stubEnv("TELNYX_CONNECTION_ID", "");
     vi.stubEnv("TELNYX_CALLS_GO_TO", "assistant");
-    expect(generateMetadata().title).toBe("Telnyx calls and SMS on Vercel");
+    expect(generateMetadata().title).toBe("Telnyx calls and texts on Vercel");
+    // Before the number arrives (setup steps 1 and 2), the launch brand.
+    vi.stubEnv("TELNYX_PHONE_NUMBER", "");
+    vi.stubEnv("TELNYX_CALLS_GO_TO", "");
+    expect(generateMetadata().title).toBe("Telnyx calls and texts on Vercel");
   });
 });
 

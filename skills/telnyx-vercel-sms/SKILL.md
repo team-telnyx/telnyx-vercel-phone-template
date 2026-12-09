@@ -3,9 +3,9 @@ name: telnyx-vercel-sms
 description: Add a Telnyx US phone number (calls and texts) to a Vercel project through the Vercel Marketplace and wire up sending and receiving texts, and calls on numbers that have calling. Use when someone wants to send or receive SMS, or make or answer phone calls, from a Vercel or Next.js app, mentions Telnyx on Vercel, the Vercel integration `telnyx` or `telnyx/phone-number`, the TELNYX_* environment variables, or Telnyx webhooks, 10DLC or SMS delivery errors in a Vercel project.
 ---
 
-# Telnyx calls and SMS on Vercel
+# Telnyx calls and texts on Vercel
 
-The Telnyx integration on the Vercel Marketplace (slug `telnyx`, product `telnyx/phone-number`, shown as *SMS Phone Number (US)*) gives a Vercel project a US phone number that can send and receive SMS. Installing it creates a Telnyx account for the Vercel team. Billing is prepaid credit bought in Vercel.
+The Telnyx integration on the Vercel Marketplace (slug `telnyx`, product `telnyx/phone-number`, shown as *Telnyx Phone Number (US): calls, texts and AI assistant*) gives a Vercel project a US phone number that calls and texts, with an optional Telnyx AI assistant that answers its calls. Installing it creates a Telnyx account for the Vercel team. Billing is prepaid credit bought in Vercel.
 
 Full guide for humans: https://vercel.telnyx.com/docs
 Working example app: https://github.com/team-telnyx/telnyx-vercel-sms-template

@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { callsGoTo } from "@/lib/voice";
 import "./globals.css";
 
-/** Read at build time, like the page: with calling, the tab says so too. */
+/** Read at build time, like the page: only a number without calling keeps the SMS-only tab title. */
 export function generateMetadata(): Metadata {
-  return callsGoTo()
-    ? { title: "Telnyx calls and SMS on Vercel", description: "Call or text your Telnyx number and watch it arrive." }
-    : { title: "Telnyx SMS on Vercel", description: "Text your Telnyx number and watch the message arrive." };
+  const smsOnly = Boolean(process.env.TELNYX_PHONE_NUMBER) && !callsGoTo();
+  return smsOnly
+    ? { title: "Telnyx SMS on Vercel", description: "Text your Telnyx number and watch the message arrive." }
+    : { title: "Telnyx calls and texts on Vercel", description: "Call or text your Telnyx number and watch it arrive." };
 }
 
 export const viewport: Viewport = {

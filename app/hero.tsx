@@ -48,9 +48,16 @@ export function Hero({
         <p id="hero-label" className="eyebrow">
           Your Telnyx number
         </p>
-        <h1 id="hero-number" className="hero-number">
-          {voice ? "Call " : null}
-          {formatted}
+        {/* With calling the heading is five characters longer: "Call" may
+            take its own line on a phone, the number itself never breaks. */}
+        <h1 id="hero-number" className={voice ? "hero-number hero-call" : "hero-number"}>
+          {voice ? (
+            <>
+              Call <span className="hero-digits">{formatted}</span>
+            </>
+          ) : (
+            formatted
+          )}
         </h1>
         {voice ? (
           <p className="hero-line">
@@ -85,7 +92,7 @@ export function Hero({
             </>
           ) : ping ? (
             <>
-              Your code is <b className="mono">{ping}</b>. It links this page to your phone.
+              Text <b className="mono">{ping}</b> to the number above: that links this page to your phone.
             </>
           ) : (
             <span className="muted">Getting your code…</span>
