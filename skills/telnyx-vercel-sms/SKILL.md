@@ -3,9 +3,9 @@ name: telnyx-vercel-sms
 description: Add a Telnyx US phone number (calls and texts) to a Vercel project through the Vercel Marketplace and wire up sending and receiving texts, and calls on numbers that have calling. Use when someone wants to send or receive SMS, or make or answer phone calls, from a Vercel or Next.js app, mentions Telnyx on Vercel, the Vercel integration `telnyx` or `telnyx/phone-number`, the TELNYX_* environment variables, or Telnyx webhooks, 10DLC or SMS delivery errors in a Vercel project.
 ---
 
-# Telnyx calls and SMS on Vercel
+# Telnyx calls and texts on Vercel
 
-The Telnyx integration on the Vercel Marketplace (slug `telnyx`, product `telnyx/phone-number`, shown as *SMS Phone Number (US)*) gives a Vercel project a US phone number that can send and receive SMS. Installing it creates a Telnyx account for the Vercel team. Billing is prepaid credit bought in Vercel.
+The Telnyx integration on the Vercel Marketplace (slug `telnyx`, product `telnyx/phone-number`, shown as *Telnyx Phone Number (US): calls, texts and AI assistant*) gives a Vercel project a US phone number with calls, texts and an AI assistant, and no API key (the project uses its own Vercel OIDC token). Incoming calls go to the app's code, a Telnyx AI assistant (no code), the user's phone or nobody. Installing it creates a Telnyx account for the Vercel team. Billing is prepaid credit bought in Vercel.
 
 Full guide for humans: https://vercel.telnyx.com/docs
 Working example app: https://github.com/team-telnyx/telnyx-vercel-sms-template
@@ -13,7 +13,7 @@ Working example app: https://github.com/team-telnyx/telnyx-vercel-sms-template
 ## Know this before you start
 
 - **US only.** US local numbers, and they can only text US numbers. No MMS or toll-free.
-- **Calls only when `TELNYX_CONNECTION_ID` is set.** That's the number's Call Control app. Calls go to US and Canadian numbers and use the same OIDC token as texts. `TELNYX_CALLS_GO_TO` says who answers: your app's code, a Telnyx AI assistant (no code) or the user's phone. See [9. Calls](#9-calls). Without it, the number is SMS only.
+- **Calls only when `TELNYX_CONNECTION_ID` is set.** That's the number's Call Control app. Calls go to US and Canadian numbers and use the same OIDC token as texts. `TELNYX_CALLS_GO_TO` says who answers: your app's code, a Telnyx AI assistant (no code), the user's phone or nobody. See [9. Calls](#9-calls). Without it, the number is SMS only.
 - **Prepaid.** Credit is bought in Vercel, from $10. The number is $1.00 to activate, then $1.10 a month (includes $0.10 for SMS); texts, calls and 10DLC fees come out of the same balance. Calls: Your app from ~$0.005/min (received) or ~$0.007/min (placed); AI assistant ~$0.06/min; forwarding ~$0.012/min; declined calls free; US and Canada.
 - **A person has to do two things.** Accept the terms and pay for credit in Vercel, then pass a one-time identity check (government photo ID and a selfie). You cannot do either for them. Tell the user when it is their turn and wait.
 - **Texting US mobile phones needs 10DLC registration**, which takes about a week. Until then, sends to ordinary US mobiles fail. Receiving texts and texting other Telnyx numbers work straight away.
@@ -211,7 +211,7 @@ You can't register for the user, and code changes don't speed it up. Most reject
 
 Only when `TELNYX_CONNECTION_ID` is set.
 
-### Calls: three ways
+### Where calls go
 
 The user picks who answers in the Telnyx dashboard you open from Vercel (Integrations → Telnyx → Open in Telnyx): the number's **Calls go to**; the integration sets `TELNYX_CALLS_GO_TO`. Read it before writing call code:
 

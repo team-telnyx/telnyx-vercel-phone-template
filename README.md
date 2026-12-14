@@ -1,12 +1,12 @@
-# Telnyx calls and SMS on Vercel
+# Telnyx calls and texts on Vercel
 
-A small Next.js app for a Telnyx phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx). Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
+A small Next.js app for a Telnyx US phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx): calls, texts and an AI assistant (no code), with no API key (your project uses its own Vercel OIDC token), paid from prepaid credit you buy in Vercel. Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
 
 When your number has calling (`TELNYX_CONNECTION_ID` is set), the page leads with a call instead. You choose who answers in the Telnyx dashboard: **your app's code** (programmable calls: this app answers, Telnyx AI talks, and the call and its transcript show up on the page), **your Telnyx AI assistant** (Telnyx runs the whole call, no code) or **your phone**. **Call me back** rings your phone whichever you pick. Calls work as soon as the number exists, while texts to US mobiles wait for registration. See [Calls](#calls).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fteam-telnyx%2Ftelnyx-vercel-sms-template&project-name=telnyx-vercel-sms-template&repository-name=telnyx-vercel-sms-template&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22telnyx%22%2C%22productSlug%22%3A%22phone-number%22%2C%22protocol%22%3A%22other%22%7D%5D)
 
-The button clones this repo and adds the Telnyx *SMS Phone Number (US)* product to the new project. There's nothing else to fill in.
+The button clones this repo and adds the *Telnyx Phone Number (US): calls, texts and AI assistant* product to the new project. There's nothing else to fill in.
 
 The full setup guide, including costs, 10DLC registration, support and uninstalling, is at [vercel.telnyx.com/docs](https://vercel.telnyx.com/docs).
 
@@ -83,7 +83,7 @@ To text any US number from the page, set `SEND_FORM_PASSWORD` on the project and
 
 Only when `TELNYX_CONNECTION_ID` is set: the Call Control app that places your number's calls, and answers them when calls go to your app. Without it (and without `TELNYX_CALLS_GO_TO`), the page, the routes and the feed are exactly the SMS-only ones, and `/api/telnyx/voice` answers 200 and does nothing. Calls use the same Vercel OIDC token as texts (see [How sending is protected](#how-sending-is-protected)): no API key, and no new secret.
 
-### Calls: three ways
+### Where calls go
 
 You pick who answers calls to your number in the Telnyx dashboard you open from Vercel (Integrations → Telnyx → Open in Telnyx): open the number, then **Calls go to**. The integration sets `TELNYX_CALLS_GO_TO`, and the page says which one is on after you redeploy.
 
