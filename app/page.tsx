@@ -51,7 +51,7 @@ export default function Home() {
         number={formatUs(number)}
         text="Connect your number to this project so texts reach it. Then redeploy."
         action={{ label: "Open Telnyx", href: dashboardLink("dashboard") }}
-        note="Redeploy from the project's Deployments tab in Vercel. Steps 4 and 5, an AI assistant for calls and registering to text US phones, are in the Telnyx dashboard."
+        note="Redeploy from the project's Deployments tab in Vercel. Steps 4 and 5, choosing where calls go and registering to text US phones, are in the Telnyx dashboard."
       />
     );
   } else if (preview) {

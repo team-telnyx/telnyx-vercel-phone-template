@@ -1,6 +1,6 @@
 # Telnyx calls and texts on Vercel
 
-A small Next.js app for a Telnyx phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx). Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
+A small Next.js app for a Telnyx US phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx): calls, texts and an AI assistant (no code), with no API key (your project uses its own Vercel OIDC token), paid from prepaid credit you buy in Vercel. Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
 
 When your number has calling (`TELNYX_CONNECTION_ID` is set), the page leads with a call instead. You choose who answers in the Telnyx dashboard: **your app's code** (programmable calls: this app answers, Telnyx AI talks, and the call and its transcript show up on the page), **your Telnyx AI assistant** (Telnyx runs the whole call, no code) or **your phone**. **Call me back** rings your phone whichever you pick. Calls work as soon as the number exists, while texts to US mobiles wait for registration. See [Calls](#calls).
 
@@ -83,7 +83,7 @@ To text any US number from the page, set `SEND_FORM_PASSWORD` on the project and
 
 Only when `TELNYX_CONNECTION_ID` is set: the Call Control app that places your number's calls, and answers them when calls go to your app. Without it (and without `TELNYX_CALLS_GO_TO`), the page, the routes and the feed are exactly the SMS-only ones, and `/api/telnyx/voice` answers 200 and does nothing. Calls use the same Vercel OIDC token as texts (see [How sending is protected](#how-sending-is-protected)): no API key, and no new secret.
 
-### Calls: three ways
+### Where calls go
 
 You pick who answers calls to your number in the Telnyx dashboard you open from Vercel (Integrations → Telnyx → Open in Telnyx): open the number, then **Calls go to**. The integration sets `TELNYX_CALLS_GO_TO`, and the page says which one is on after you redeploy.
 
