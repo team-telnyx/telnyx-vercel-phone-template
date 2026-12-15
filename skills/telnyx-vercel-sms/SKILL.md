@@ -8,7 +8,7 @@ description: Add a Telnyx US phone number (calls and texts) to a Vercel project 
 The Telnyx integration on the Vercel Marketplace (slug `telnyx`, product `telnyx/phone-number`, shown as *Telnyx Phone Number (US): calls, texts and AI assistant*) gives a Vercel project a US phone number with calls, texts and an AI assistant. Incoming calls go to the app's code, a Telnyx AI assistant (no code), the user's phone or nobody. Installing it creates a Telnyx account for the Vercel team. Billing is prepaid credit bought in Vercel.
 
 Full guide for humans: https://vercel.telnyx.com/docs
-Working example app: https://github.com/team-telnyx/telnyx-vercel-sms-template
+Working example app: https://github.com/team-telnyx/telnyx-vercel-phone-template
 
 ## Know this before you start
 
