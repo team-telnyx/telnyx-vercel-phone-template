@@ -14,7 +14,7 @@ Working example app: https://github.com/team-telnyx/telnyx-vercel-phone-template
 
 - **US only.** US local numbers, and they can only text US numbers. No MMS or toll-free.
 - **Calls only when `TELNYX_CONNECTION_ID` is set.** That's the number's Call Control app. Calls go to US and Canadian numbers and use the same OIDC token as texts. `TELNYX_CALLS_GO_TO` says who answers: your app's code, a Telnyx AI assistant, the user's phone or nobody. See [9. Calls](#9-calls). Without it, the number is SMS only.
-- **Prepaid.** Credit is bought in Vercel, from $10. The number is $1.00 to activate, then $1.10 a month (includes $0.10 for SMS); texts, calls and 10DLC fees come out of the same balance. Calls: Your app from ~$0.005/min (received) or ~$0.007/min (placed); AI assistant ~$0.06/min; forwarding ~$0.012/min; declined calls free; US and Canada.
+- **Prepaid.** Credit is bought in Vercel, from $10. The number is $1.00 to activate, then $1.10 a month (includes $0.10 for SMS); texts, calls and 10DLC fees come out of the same balance. Calls: Your app from ~$0.005/min (received) or ~$0.011/min (placed); AI assistant ~$0.06/min; forwarding ~$0.016/min; declined calls free; US and Canada.
 - **A person has to do two things.** Accept the terms and pay for credit in Vercel, then pass a one-time identity check (government photo ID and a selfie). You cannot do either for them. Tell the user when it is their turn and wait.
 - **Texting US mobile phones needs 10DLC registration**, which takes about a week. Until then, sends to ordinary US mobiles fail. Receiving texts and texting other Telnyx numbers work straight away.
 - **One Telnyx account per email address.** Each install creates a new Telnyx account under the Vercel team's email. If that address already has a Telnyx account, the integration retries with a plus-address of the same mailbox (`name+vercel-…@company.com`). Free email providers (Gmail, Outlook, Yahoo, iCloud and others) treat that as the same address, so for them the install stops. Linking an existing Telnyx account isn't supported yet.
@@ -202,7 +202,7 @@ US carriers only deliver texts from registered business numbers. The user regist
 
 1. Register the brand: legal company name, EIN, address, website. $4.50 once, usually minutes.
 2. Submit a campaign: use case, sample messages, how people opt in, opt-out and help replies. The monthly fee is shown before submitting.
-3. Telnyx reviews it, usually in 1 to 3 business days (free). Then the carriers review it, about 3 more business days, and the campaign fee is charged.
+3. Telnyx reviews it, usually in 1 to 3 business days. Each submission costs $15, including resubmissions after a rejection. Then the carriers review it, about 3 more business days, and the first 3 months of the campaign fee are charged (usually $30, then $10 a month). Expect about $50 to start, or from $20 for a sole proprietor.
 4. Once approved, the number is added to the campaign automatically and can text US mobiles within minutes.
 
 You can't register for the user, and code changes don't speed it up. Most rejections are about the website and the opt-in wording. Build and test with inbound texts and Telnyx-to-Telnyx sends while waiting.
@@ -219,7 +219,7 @@ The user picks who answers in the Telnyx dashboard you open from Vercel (Integra
 | --- | --- | --- |
 | `app` (or unset) | **Your Vercel app** (your code) (programmable calls, Call Control). Every call event comes to `/api/telnyx/voice`. | The webhook flow below. About $0.005 a minute. |
 | `assistant` | **Telnyx AI assistant** (`TELNYX_ASSISTANT_ID`), no code. Telnyx runs the whole call; the app gets no events. Calls end after 10 minutes (5 while browser calls are on). | Nothing for incoming calls. The user edits the assistant in the Telnyx dashboard. About $0.06/min, billed per started minute. |
-| `forward` | **Your phone.** Telnyx forwards to the user's mobile (US or Canada). Calls from that phone itself hear busy (no loops). Test from another phone. | Nothing for incoming calls. About $0.012/min while connected. |
+| `forward` | **Your phone.** Telnyx forwards to the user's mobile (US or Canada). Calls from that phone itself hear busy (no loops). Test from another phone. | Nothing for incoming calls. About $0.016/min while connected. |
 | `nobody` | **Nobody.** Callers hear busy. | Nothing. Free. |
 
 In every mode the app can still place calls with `TELNYX_CONNECTION_ID`. When calls don't go to the app, the Call Control app's webhook isn't yours, so pass `webhook_url: "https://<production domain>/api/telnyx/voice"` in `POST /v2/calls` to get that call's events. Answer every incoming call that reaches your route, whatever the deployment's `TELNYX_CALLS_GO_TO` says: Telnyx sends incoming calls there only in `app` mode, and the variable stays stale until the next deploy.

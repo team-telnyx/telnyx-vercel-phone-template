@@ -47,10 +47,10 @@ The agent can't accept the terms, pay or do the identity check for you. It will 
 
 ## Before you start
 
-- **US only.** Numbers are US local numbers, and they can only send to US numbers.
+- **US only.** Numbers are US local numbers, and texts go to US numbers only. Calls reach US and Canadian numbers.
 - **Prepaid balance.** You add funds in Vercel, starting at $10. Your prepaid balance pays for the number ($1.00 to activate, then $1.10 a month including SMS, with the first month prorated), for messages, calls and US messaging registration fees, all at public Telnyx rates. For a refund, contact Telnyx support.
 - **Identity check.** Telnyx creates an account for your Vercel team. Before Telnyx assigns a phone number, a Vercel team admin completes a one-time identity check with a government photo ID and a selfie. Onfido runs the check for Telnyx. Most checks finish within a few minutes, and some take up to 24 hours.
-- **US messaging registration.** Texts to US mobile phones need a registered brand and campaign (10DLC). Receiving texts works straight away. See [Costs and timing](https://vercel.telnyx.com/docs).
+- **US messaging registration.** Texts to US mobile phones need a registered brand and campaign (10DLC). Receiving texts works straight away. See [Costs and timing](https://vercel.telnyx.com/docs#costs).
 
 ## Run it
 
@@ -89,9 +89,9 @@ You pick who answers calls to your number in the Telnyx dashboard you open from 
 
 | Calls go to | Who runs the call | `TELNYX_CALLS_GO_TO` | About |
 | --- | --- | --- | --- |
-| **Your Vercel app** | Your code. Telnyx sends every call event to `app/api/telnyx/voice/route.ts`, and your code decides what happens: speak, gather with AI, record, transfer. | `app` (or unset) | about $0.005/min received, $0.007/min placed |
+| **Your Vercel app** | Your code. Telnyx sends every call event to `app/api/telnyx/voice/route.ts`, and your code decides what happens: speak, gather with AI, record, transfer. | `app` (or unset) | about $0.005/min received, $0.011/min placed |
 | **Telnyx AI assistant** | Telnyx, no code. The assistant answers, talks and hangs up; your app isn't involved. You change its greeting and instructions in the Telnyx dashboard. Calls end after 10 minutes (5 while browser calls are on). | `assistant` | about $0.06/min, billed per started minute |
-| **Your phone** | Telnyx forwards the call to your mobile (US or Canada). Test from another phone: Calls from that phone itself hear busy (no loops). | `forward` | about $0.012/min while connected |
+| **Your phone** | Telnyx forwards the call to your mobile (US or Canada). Test from another phone: Calls from that phone itself hear busy (no loops). | `forward` | about $0.016/min while connected |
 | **Nobody** | Callers hear busy. | `nobody` | Free |
 
 Whichever you pick, **Call me back** still works: your app places the call with `TELNYX_CONNECTION_ID`, and its events come to `/api/telnyx/voice`, which runs the AI conversation below. When calls don't go to your app, the call names that route as its webhook (`TELNYX_VOICE_WEBHOOK_URL`, else your production domain). Incoming calls reach `/api/telnyx/voice` only when calls go to your app, so the route answers every one it gets without checking `TELNYX_CALLS_GO_TO`: after you switch back to **Your Vercel app**, calls work at once, and only the page waits for a redeploy.
