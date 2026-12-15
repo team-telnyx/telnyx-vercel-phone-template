@@ -4,7 +4,7 @@ App Router route handlers, Node.js runtime (the default). Both versions read the
 
 ## Get a Telnyx token: `lib/telnyx-token.ts`
 
-No Telnyx API key is stored in the project. With `TELNYX_SERVICE_ACCOUNT_ID` set, the deployment's own Vercel OIDC token, addressed to the number's Telnyx service account, is the bearer token: Telnyx accepts it from projects connected to the number. Otherwise exchange the Vercel OIDC token at `TELNYX_TOKEN_URL` for a short-lived Telnyx token (about an hour), and reuse it until 5 minutes before it expires. `npm install @vercel/oidc`
+With `TELNYX_SERVICE_ACCOUNT_ID` set, the deployment's own Vercel OIDC token, addressed to the number's Telnyx service account, is the bearer token: Telnyx accepts it from projects connected to the number. Otherwise exchange the Vercel OIDC token at `TELNYX_TOKEN_URL` for a short-lived Telnyx token (about an hour), and reuse it until 5 minutes before it expires. `npm install @vercel/oidc`
 
 ```ts
 // lib/telnyx-token.ts

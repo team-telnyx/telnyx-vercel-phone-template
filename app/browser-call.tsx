@@ -21,7 +21,7 @@ const TRY_AGAIN = "Couldn't reach your assistant. Try again in a minute.";
 
 /**
  * "Talk to it in your browser": a WebRTC call to your Telnyx AI assistant,
- * with anonymous login (no key, no token). It can only reach that assistant:
+ * with anonymous login. It can only reach that assistant:
  * no phone numbers, no 911. Shown only when TELNYX_ASSISTANT_WEB_CALLS is on,
  * because anyone with the page open can start a call billed to your account.
  */

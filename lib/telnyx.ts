@@ -3,8 +3,7 @@
  * send an SMS, control calls, and verify the Ed25519 signature Telnyx puts on
  * every webhook.
  *
- * No long-lived API key is stored in the project. With
- * TELNYX_SERVICE_ACCOUNT_ID set, the deployment's own Vercel OIDC token,
+ * With TELNYX_SERVICE_ACCOUNT_ID set, the deployment's own Vercel OIDC token,
  * addressed to the number's Telnyx service account, is the bearer token:
  * Telnyx accepts it from the projects connected to the number. Otherwise it
  * is exchanged at TELNYX_TOKEN_URL for a short-lived Telnyx token (about an
@@ -244,7 +243,7 @@ export async function getMessageStatus(id: string) {
 
 /**
  * Run a Call Control command (answer, gather_using_ai, speak, hangup...)
- * with the same short-lived token as texts: no API key. Await it: Vercel
+ * with the same short-lived token as texts. Await it: Vercel
  * stops the function once the response is sent, so a command that isn't
  * awaited may never reach Telnyx.
  *
