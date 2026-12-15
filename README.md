@@ -4,7 +4,7 @@ A small Next.js app for a Telnyx US phone number bought through the [Vercel Mark
 
 When your number has calling (`TELNYX_CONNECTION_ID` is set), the page leads with a call instead. You choose who answers in the Telnyx dashboard: **your app's code** (programmable calls: this app answers, Telnyx AI talks, and the call and its transcript show up on the page), **your Telnyx AI assistant** (Telnyx runs the whole call, no code) or **your phone**. **Call me back** rings your phone whichever you pick. Calls work as soon as the number exists, while texts to US mobiles wait for registration. See [Calls](#calls).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fteam-telnyx%2Ftelnyx-vercel-sms-template&project-name=telnyx-vercel-sms-template&repository-name=telnyx-vercel-sms-template&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22telnyx%22%2C%22productSlug%22%3A%22phone-number%22%2C%22protocol%22%3A%22other%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fteam-telnyx%2Ftelnyx-vercel-phone-template&project-name=telnyx-vercel-phone-template&repository-name=telnyx-vercel-phone-template&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22telnyx%22%2C%22productSlug%22%3A%22phone-number%22%2C%22protocol%22%3A%22other%22%7D%5D)
 
 The button clones this repo and adds the *Telnyx Phone Number (US): calls, texts and AI assistant* product to the new project.
 
@@ -15,7 +15,7 @@ The full setup guide, including costs, 10DLC registration, support and uninstall
 This repo has an agent skill, [`skills/telnyx-vercel-sms`](skills/telnyx-vercel-sms/SKILL.md), that covers installing with the Vercel CLI, the environment variables, sending, receiving, 10DLC and common errors. Install it into your project with:
 
 ```sh
-npx skills add team-telnyx/telnyx-vercel-sms-template --skill telnyx-vercel-sms
+npx skills add team-telnyx/telnyx-vercel-phone-template --skill telnyx-vercel-sms
 ```
 
 Then paste this prompt into your coding agent:
@@ -24,8 +24,8 @@ Then paste this prompt into your coding agent:
 Add a Telnyx US phone number (calls and texts) to this project using the Vercel CLI.
 
 1. Use the telnyx-vercel-sms skill. If it isn't installed, run
-   `npx skills add team-telnyx/telnyx-vercel-sms-template --skill telnyx-vercel-sms`
-   or read https://github.com/team-telnyx/telnyx-vercel-sms-template/blob/main/skills/telnyx-vercel-sms/SKILL.md
+   `npx skills add team-telnyx/telnyx-vercel-phone-template --skill telnyx-vercel-sms`
+   or read https://github.com/team-telnyx/telnyx-vercel-phone-template/blob/main/skills/telnyx-vercel-sms/SKILL.md
 2. Find the integration with `vercel integration discover telnyx` and check the
    plan and options with `vercel integration add telnyx/phone-number --help`.
 3. Link this directory with `vercel link`, then run

@@ -1,5 +1,5 @@
 {
-  "name": "telnyx-vercel-sms-template",
+  "name": "telnyx-vercel-phone-template",
   "private": true,
   "version": "0.1.0",
   "scripts": {
