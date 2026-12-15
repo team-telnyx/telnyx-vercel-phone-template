@@ -1,12 +1,12 @@
 # Telnyx calls and texts on Vercel
 
-A small Next.js app for a Telnyx US phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx): calls, texts and an AI assistant (no code), with no API key (your project uses its own Vercel OIDC token), paid from prepaid credit you buy in Vercel. Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
+A small Next.js app for a Telnyx US phone number bought through the [Vercel Marketplace](https://vercel.com/marketplace/telnyx): calls, texts and an AI assistant, paid from prepaid credit you buy in Vercel. Deploy it, verify your identity, and text your number: the message shows up on the home page in a second, and you can text your phone back from the page. It receives texts and delivery receipts on a signed webhook and replies **PONG** to **PING**.
 
 When your number has calling (`TELNYX_CONNECTION_ID` is set), the page leads with a call instead. You choose who answers in the Telnyx dashboard: **your app's code** (programmable calls: this app answers, Telnyx AI talks, and the call and its transcript show up on the page), **your Telnyx AI assistant** (Telnyx runs the whole call, no code) or **your phone**. **Call me back** rings your phone whichever you pick. Calls work as soon as the number exists, while texts to US mobiles wait for registration. See [Calls](#calls).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fteam-telnyx%2Ftelnyx-vercel-sms-template&project-name=telnyx-vercel-sms-template&repository-name=telnyx-vercel-sms-template&products=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22telnyx%22%2C%22productSlug%22%3A%22phone-number%22%2C%22protocol%22%3A%22other%22%7D%5D)
 
-The button clones this repo and adds the *Telnyx Phone Number (US): calls, texts and AI assistant* product to the new project. There's nothing else to fill in.
+The button clones this repo and adds the *Telnyx Phone Number (US): calls, texts and AI assistant* product to the new project.
 
 The full setup guide, including costs, 10DLC registration, support and uninstalling, is at [vercel.telnyx.com/docs](https://vercel.telnyx.com/docs).
 
@@ -63,11 +63,11 @@ Until your US messaging campaign is approved, texts to US mobile phones are held
 
 To add Telnyx to an existing project, add it from the Marketplace and connect the phone number to your project. Then copy `app/api/telnyx/inbound/route.ts` and `lib/telnyx.ts` into your app (and, for calls, `app/api/telnyx/voice/route.ts` and `lib/voice.ts`).
 
-## How sending is protected
+## Authentication
 
-**No API key is stored in your project.** Each time it needs to call Telnyx, `lib/telnyx.ts` uses the deployment's Vercel OIDC token (`getVercelOidcToken()` from `@vercel/oidc`):
+Each time it needs to call Telnyx, `lib/telnyx.ts` uses the deployment's Vercel OIDC token (`getVercelOidcToken()` from `@vercel/oidc`):
 
-- **Directly**, when `TELNYX_SERVICE_ACCOUNT_ID` is set: the token is addressed to your number's Telnyx service account (`audience: "https://api.telnyx.com/v2/iam/service_accounts/<TELNYX_SERVICE_ACCOUNT_ID>"`) and sent to the Telnyx API as is. Telnyx accepts it only from a project connected to the number, in an environment it's connected for. It acts as your number's own Telnyx service account: it can send and read messages and, when the number has calling, place and control calls. Nothing else (numbers, billing, account settings).
+- **Directly**, when `TELNYX_SERVICE_ACCOUNT_ID` is set: the token is addressed to your number's Telnyx service account (`audience: "https://api.telnyx.com/v2/iam/service_accounts/<TELNYX_SERVICE_ACCOUNT_ID>"`) and sent to the Telnyx API as is. Telnyx accepts it only from a project connected to the number, in an environment it's connected for. It acts as your number's own Telnyx service account: it can send and read messages and, when the number has calling, place and control calls.
 - **Exchanged** otherwise, or if Telnyx refuses the direct token (for example right after you connect a project): a token addressed to `https://vercel.telnyx.com` is exchanged at `TELNYX_TOKEN_URL` for a short-lived Telnyx token. It's for the same service account as the direct token, so it can do the same things (messages, and calls when the number has calling). It lasts about an hour and only works for a project connected to the number in that environment. The app keeps it in memory and gets a new one 5 minutes before it expires. That exchange token is only sent to `TELNYX_TOKEN_URL`, never to the Telnyx API.
 
 The send form has no password, and it's still safe on a public URL:
@@ -81,7 +81,7 @@ To text any US number from the page, set `SEND_FORM_PASSWORD` on the project and
 
 ## Calls
 
-Only when `TELNYX_CONNECTION_ID` is set: the Call Control app that places your number's calls, and answers them when calls go to your app. Without it (and without `TELNYX_CALLS_GO_TO`), the page, the routes and the feed are exactly the SMS-only ones, and `/api/telnyx/voice` answers 200 and does nothing. Calls use the same Vercel OIDC token as texts (see [How sending is protected](#how-sending-is-protected)): no API key, and no new secret.
+Only when `TELNYX_CONNECTION_ID` is set: the Call Control app that places your number's calls, and answers them when calls go to your app. Without it (and without `TELNYX_CALLS_GO_TO`), the page, the routes and the feed are exactly the SMS-only ones, and `/api/telnyx/voice` answers 200 and does nothing. Calls use the same Vercel OIDC token as texts (see [Authentication](#authentication)).
 
 ### Where calls go
 
@@ -98,7 +98,7 @@ Whichever you pick, **Call me back** still works: your app places the call with 
 
 ### Talk to your assistant in the browser
 
-When calls go to your AI assistant and `TELNYX_ASSISTANT_WEB_CALLS` is `on`, the page shows **Talk to it in your browser**. It asks for the microphone and calls `TELNYX_ASSISTANT_ID` over WebRTC with the [Telnyx WebRTC SDK](https://developers.telnyx.com/docs/development/webrtc/js-sdk/how-to/authenticating-your-app)'s anonymous login: no key and no token. `app/browser-call.tsx` loads the SDK only when someone selects the button.
+When calls go to your AI assistant and `TELNYX_ASSISTANT_WEB_CALLS` is `on`, the page shows **Talk to it in your browser**. It asks for the microphone and calls `TELNYX_ASSISTANT_ID` over WebRTC with the [Telnyx WebRTC SDK](https://developers.telnyx.com/docs/development/webrtc/js-sdk/how-to/authenticating-your-app)'s anonymous login. `app/browser-call.tsx` loads the SDK only when someone selects the button.
 
 - **It's billed to you.** Anyone with the page open can start a call to your assistant, at about $0.06 a minute (each call billed for at least a minute). Telnyx doesn't limit which websites can start one. That's why it's off by default: you turn web calls on for the assistant in the Telnyx dashboard.
 - **5 minutes.** The page hangs up after 5 minutes, and while browser calls are on the assistant ends every call after 5 minutes too.
@@ -170,14 +170,14 @@ Everything that touches the cache is in `lib/store.ts`. Swap it for a database, 
 
 | Variable | Set by | Used for |
 | --- | --- | --- |
-| `TELNYX_SERVICE_ACCOUNT_ID` | The integration, as soon as you add the number | Your number's Telnyx service account. The app puts it in the audience of its Vercel OIDC token and sends straight to Telnyx. It isn't a secret. |
-| `TELNYX_TOKEN_URL` | The integration, as soon as you add the number | Where the app exchanges its Vercel OIDC token for a short-lived Telnyx token: the fallback. It isn't a secret. |
+| `TELNYX_SERVICE_ACCOUNT_ID` | The integration, as soon as you add the number | Your number's Telnyx service account. The app puts it in the audience of its Vercel OIDC token and sends straight to Telnyx. |
+| `TELNYX_TOKEN_URL` | The integration, as soon as you add the number | Where the app exchanges its Vercel OIDC token for a short-lived Telnyx token: the fallback. |
 | `TELNYX_PHONE_NUMBER` | The integration, after the identity check | The number you send from, in E.164 format |
 | `TELNYX_MESSAGING_PROFILE_ID` | The integration, after the identity check | Optional. You don't need it to send: Telnyx picks the profile from the `from` number. |
 | `TELNYX_MESSAGING_WEBHOOK_URL` | The integration, after the identity check, once the number is connected to a project with Production or you set an inbound webhook URL on it | Where this number's incoming texts and delivery receipts go. When you connect a project with Production, it's that project's `/api/telnyx/inbound` route. If more than one production project uses the number, texts go to one of them, and you choose which in Telnyx. |
 | `TELNYX_PUBLIC_KEY` | The integration, after the identity check (it can take up to an hour after the number arrives) | The Ed25519 key that verifies webhook signatures |
 | `TELNYX_DASHBOARD_URL` | The integration | Opens your Telnyx dashboard through Vercel sign-in, for the **Open Telnyx** and **Register for US texting** buttons. Without it, they open the Telnyx integration page in Vercel. |
-| `TELNYX_CONNECTION_ID` | The integration, when the number has calling | The number's Call Control app: it answers your calls and places **Call me back** calls (`connection_id` in `POST /v2/calls`). Without it, the page and routes are SMS only. It isn't a secret. |
+| `TELNYX_CONNECTION_ID` | The integration, when the number has calling | The number's Call Control app: it answers your calls and places **Call me back** calls (`connection_id` in `POST /v2/calls`). Without it, the page and routes are SMS only. |
 | `TELNYX_VOICE_WEBHOOK_URL` | The integration, when the number has calling | Where call events go: the `/api/telnyx/voice` route of the connected production project. Empty when calls don't go to your app. For information, like `TELNYX_MESSAGING_WEBHOOK_URL`. |
 | `TELNYX_CALLS_GO_TO` | The integration, when the number has calling | Who answers calls: `app`, `assistant`, `forward` or `nobody`. Unset means `app` when `TELNYX_CONNECTION_ID` is set. **Call me back** works in every mode. |
 | `TELNYX_ASSISTANT_ID` | The integration, when calls go to your AI assistant | The assistant that answers. It isn't a secret: the browser call uses it. |

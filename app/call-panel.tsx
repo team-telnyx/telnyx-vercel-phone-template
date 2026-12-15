@@ -16,7 +16,7 @@ function CallsGoToLine({ mode, dashboardHref }: { mode: CallsGoTo; dashboardHref
     case "assistant":
       return (
         <p className="calls-mode">
-          Calls are answered by your Telnyx AI assistant (no code). Calls end after 10 minutes (5 while browser calls
+          Calls are answered by your Telnyx AI assistant. Calls end after 10 minutes (5 while browser calls
           are on).{" "}
           <a className="link" href={dashboardHref}>
             Change it in the Telnyx dashboard

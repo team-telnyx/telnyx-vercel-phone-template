@@ -82,7 +82,7 @@ describe("calls modes: the page", () => {
 
   it("assistant: Telnyx answers, no code; call button; Call me back via your code", () => {
     const html = render(ASSISTANT);
-    expect(html).toContain("Calls are answered by your Telnyx AI assistant (no code).");
+    expect(html).toContain("Calls are answered by your Telnyx AI assistant.");
     expect(html).toContain("Change it in the Telnyx dashboard</a>: open the number, then Calls.");
     expect(html).toContain("Calls end after 10 minutes (5 while browser calls are on).");
     expect(html).toContain('href="tel:+13125550100">Call your assistant</a>');

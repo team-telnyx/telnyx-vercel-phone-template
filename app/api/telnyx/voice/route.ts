@@ -59,7 +59,7 @@ import {
  *  - Verify the signature first and fail closed (401). Never trust the body.
  *  - Await every Telnyx command before returning: Vercel stops the function
  *    once the response is sent. Commands use the same short-lived token as
- *    texts (no API key).
+ *    texts.
  *  - Each event is a separate invocation. Where the call is in the flow
  *    travels with the call in client_state; Telnyx sends it back each time.
  *  - Retries can deliver an event twice: dedupe on data.id, and pass it as
